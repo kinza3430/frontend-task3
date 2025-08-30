@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light & Dark Mode Toggle</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="syle.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Theme Switcher</h1>
+            <div class="theme-switch-wrapper">
+                <span class="theme-label">Light</span>
+                <label class="theme-switch">
+                    <input type="checkbox" id="theme-toggle">
+                    <span class="slider">
+                        <i class="fas fa-sun"></i>
+                        <i class="fas fa-moon"></i>
+                    </span>
+                </label>
+                <span class="theme-label">Dark</span>
+            </div>
+        </header>
+
+        <main>
+            <div class="intro">
+                <h2>Light and Dark Mode Example</h2>
+                <p>This page demonstrates how to implement a light/dark mode toggle using CSS variables and JavaScript. Click the toggle switch to change between themes.</p>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h2>Theme Design</h2>
+                    <p>Theming is created using CSS custom properties (variables) that are updated via JavaScript when the toggle is switched.</p>
+                    <a href="#" class="btn">Learn More</a>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-moon"></i>
+                    </div>
+                    <h2>Dark Mode</h2>
+                    <p>Dark mode reduces eye strain in low-light conditions and can help save battery life on OLED screens.</p>
+                    <a href="#" class="btn">Try Dark</a>
+                </div>
+
+                <div class="card">
+                    <div class="icon-wrapper">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                    <h2>Light Mode</h2>
+                    <p>Light mode provides better readability in bright environments and is the traditional way to view content.</p>
+                    <a href="#" class="btn">Try Light</a>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Light/Dark Mode Toggle Example &copy; 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggleSwitch = document.getElementById('theme-toggle');
+            const currentTheme = localStorage.getItem('theme') || 'light';
+            
+            // Set the initial theme
+            if (currentTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                toggleSwitch.checked = true;
+            }
+            
+            // Theme switcher function
+            function switchTheme(e) {
+                if (e.target.checked) {
+                    document.body.classList.add('dark-mode');
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    document.body.classList.remove('dark-mode');
+                    localStorage.setItem('theme', 'light');
+                }    
+            }
+            
+            // Add event listener
+            toggleSwitch.addEventListener('change', switchTheme, false);
+        });
+    </script>
+</body>
+</html>
